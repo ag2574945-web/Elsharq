@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <title>أضف أداة جديدة</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>أضف أداة جديدة</h1>
+      <a class="back" href="/">⬅️ العودة</a>
+    </header>
+
+    <main>
+      <form method="post" class="form">
+        <label>اسم الأداة
+          <input name="name" required>
+        </label>
+        <label>الفئة (مثلاً: مطبخ، كهرباء، تنظيف)
+          <input name="category">
+        </label>
+        <label>سعر (اختياري)
+          <input name="price">
+        </label>
+        <label>وصف
+          <textarea name="description"></textarea>
+        </label>
+        <div>
+          <button type="submit">أضف الأداة</button>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

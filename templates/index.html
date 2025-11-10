@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <title>متجر الأدوات المنزلية</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>متجر الأدوات المنزلية</h1>
+      <p class="subtitle">أضف واعرض أدوات المنزل بسهولة</p>
+      <form class="search" action="/" method="get">
+        <input type="text" name="q" placeholder="ابحث باسم الأداة أو الفئة" value="{{ q|e }}">
+        <button>بحث</button>
+        <a class="addbtn" href="/add">➕ أضف أداة</a>
+      </form>
+    </header>
+
+    <main>
+      {% if items %}
+        <div class="grid">
+          {% for it in items %}
+          <div class="card">
+            <div class="card-title">{{ it.name }}</div>
+            <div class="card-cat">{{ it.category or 'عام' }}</div>
+            <div class="card-desc">{{ it.description[:120] }}</div>
+            <div class="card-bottom">
+              <a href="/tool/{{ it.id }}">تفاصيل</a>
+              <span class="price">{{ it.price or '' }}</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p>لا توجد أدوات لعرضها. جرّب إضافة أداة جديدة.</p>
+      {% endif %}
+    </main>
+
+    <footer>
+      <small>مشروع تعليمي — محفوظة الحقوق</small>
+    </footer>
+  </div>
+</body>
+</html>

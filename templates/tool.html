@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <title>{{ item.name }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>{{ item.name }}</h1>
+      <a class="back" href="/">⬅️ العودة</a>
+    </header>
+
+    <main>
+      <div class="detail">
+        <p><strong>الفئة:</strong> {{ item.category or 'عام' }}</p>
+        <p><strong>السعر:</strong> {{ item.price or 'غير محدد' }}</p>
+        <p><strong>الوصف:</strong></p>
+        <p class="desc">{{ item.description or 'لا يوجد وصف' }}</p>
+        <p><small>أضيف بتاريخ: {{ item.created }}</small></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
